@@ -410,6 +410,23 @@ whatever happened, and
 `report` turns the results into tables, figures and the numbers a write-up would quote.
 [docs/benchmark.md](docs/benchmark.md) has the protocol, the statuses and the report.
 
+### With up-lab, through Unified Planning
+
+`planiverse.up` presents an instance as a [Unified Planning](https://github.com/aiplan4eu/unified-planning)
+problem whose actions are simulated effects, so UP's plan validator and up-lab can run on it
+unchanged (`pip install planiverse[up]`):
+
+```python
+from planiverse import up
+problem = up.problem("puzznic", index=0)        # make()'s arguments
+plan = problem.plan(result.plan)                 # a SequentialPlan; actions named by up.label
+problem.simulator_actions(plan)                  # and back
+```
+
+For up-lab, a task is `format: python`, `factory: planiverse.up:problem`,
+`factory_args: {env: puzznic, index: 0}`. Actions are created on first mention, so a plan
+file reads back against a freshly built problem.
+
 ## Writing a planner
 
 Environments are planner-agnostic.
